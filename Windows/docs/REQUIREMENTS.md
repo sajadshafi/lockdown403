@@ -4,11 +4,16 @@
 Windows 11 desktop application, local-first, daily gaming policy. Do not lock down the entire PC.
 
 ## Gaming schedule
-Baseline in this document: 09:45 inclusive to 13:00 exclusive, local time. This is provisional and must be confirmed before release; earlier discussion also specified 10:00–13:00.
-- Before 09:45: registered games denied.
-- 09:45–12:59: registered games allowed.
-- At 13:00: deny new game launches and terminate managed running games.
-- No carryover; today's expired window cannot be reopened through normal UI.
+The schedule is configurable by the user. The initial example is 09:45 inclusive to 13:00 exclusive, local time; this is not a permanent hard-coded time.
+
+**Strict schedule-change rule:** the schedule governing the current local calendar day is immutable. Any schedule edit is saved as a pending schedule version and becomes active at the start of the next local calendar day. This applies whether the edit is made before or after today's cutoff. In particular, if today's cutoff was 13:00 and the user edits the schedule at 14:00 on 1 February, the edit takes effect on 2 February only. It cannot reopen or extend 1 February.
+
+- Before today's active start: registered games denied.
+- During today's active window: registered games allowed.
+- At today's active end: deny new game launches and terminate managed running games.
+- After today's active end: games remain denied until the next day's active window; editing settings cannot change this.
+- No carryover; unused time expires at the end of the active window.
+- UI shows active schedule, pending schedule and the exact date the pending schedule becomes effective.
 
 ## Games and clients
 Game clients such as Steam, Riot Client, Battle.net, Epic Games Launcher and Xbox app may open outside the window. Their ability to launch a game must not bypass enforcement. Game executable identities must support multiple binaries, publisher, path and optional hash; process name alone is insufficient. Unknown/ambiguous processes are surfaced for review.
